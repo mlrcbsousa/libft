@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1
+
+- `sync.sh <version> <commit>` vendors an exact commit, and `libft.lock` records it as `ref=`, so a
+  project can pin libft before the release tag exists. Functions are unchanged from 2.0.0.
+
 ## 2.0.0
 
 One libft for every C project, merged from the copies that later projects carried.
