@@ -1,0 +1,61 @@
+---
+title: A C library, from scratch
+description: A C utility library written from scratch. Memory, string, character, conversion, output and linked-list functions, tested against the C library and playable in the browser.
+---
+
+<Hero
+  label="libft"
+  title={<>The C library,<br />from scratch.</>}
+  lead="45 functions written from first principles: the memory and string functions of the C standard library, extra string helpers like split and trim, number conversion, output to file descriptors, and a singly linked list. It is the base that later C projects build on."
+  image="assets/playground.png"
+  imageAlt="The browser playground running ft_split, compiled to WebAssembly"
+  demo="demo/"
+  github="https://github.com/mlrcbsousa/libft"
+/>
+
+<Spec items={[["language", "C"], ["output", "libft.a static library"], ["functions", "45"], ["browser build", "WebAssembly, no emscripten"]]} />
+
+## Quick start
+
+```bash
+git clone https://github.com/mlrcbsousa/libft.git && cd libft
+make bonus   # builds libft.a with the list functions
+make test    # checks every function against the C library, with sanitizers
+```
+
+Use it from another project:
+
+```c
+#include "libft.h"
+
+int main(void)
+{
+    char **words = ft_split("hello from libft", ' ');
+
+    for (int i = 0; words[i]; i++)
+        ft_putendl_fd(words[i], 1);
+}
+```
+
+```bash
+cc main.c -I path/to/libft -L path/to/libft -lft
+```
+
+Or [try every function in the browser](demo/): the same C sources, compiled to WebAssembly.
+
+## What's inside
+
+<Cards>
+  <Card title="Memory and strings" href="./functions#memory">
+    memset, memcpy, memmove, strlcpy, strnstr and the rest, matching the C library byte for byte.
+  </Card>
+  <Card title="Allocating helpers" href="./functions#strings">
+    substr, strjoin, strtrim, split, itoa and strmapi return new malloc'd strings.
+  </Card>
+  <Card title="Linked list" href="./functions#lists">
+    t_list with new, add front and back, size, last, iter, map and clear.
+  </Card>
+  <Card title="Tested against libc" href="./testing">
+    2,400+ checks compare each function with glibc, under AddressSanitizer and UBSan.
+  </Card>
+</Cards>

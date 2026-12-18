@@ -50,8 +50,30 @@ clean:
 			${RM} ${OBJS} ${OBJS_B}
 
 fclean: 	clean
-			${RM} ${NAME}
+			${RM} ${NAME} tests/run
+			${RM} -r site web/dist website/out website/.next
 
 re: 		fclean all
 
-.PHONY: re clean fclean all
+test:		## run tests/test.c against libc, with AddressSanitizer and UBSan
+			${CC} ${CFLAGS} -g -fsanitize=address,undefined -fno-sanitize-recover=undefined \
+				-I. tests/test.c ${SRCS} ${SRCS_B} -o tests/run
+			./tests/run
+
+web:		## browser playground: the C compiled to WebAssembly (needs clang)
+			cd web && npm ci && npm run build
+
+docs:		web  ## docs site in site/ (playground at /demo/)
+			cd website && npm ci && npm run build
+			rm -rf site && cp -r website/out site
+
+docs-serve:	web  ## live-reload docs at http://localhost:3000
+			cd website && npm ci && npm run dev
+
+e2e:		docs  ## Playwright on the built site (SITE_URL=... for the live one)
+			cd web && npx playwright test
+
+help:		## list targets
+			@grep -E '^[a-z0-9-]+:.*##' Makefile | sed 's/:.*##/\t/' | expand -t 14
+
+.PHONY: re clean fclean all bonus test web docs docs-serve e2e help

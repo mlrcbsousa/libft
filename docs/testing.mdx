@@ -1,0 +1,39 @@
+---
+title: Testing
+description: How libft is tested. Every function against glibc or a reference, under AddressSanitizer and UndefinedBehaviorSanitizer.
+---
+
+`make test` builds `tests/test.c` with libft and runs it with AddressSanitizer and
+UndefinedBehaviorSanitizer:
+
+```bash
+make test
+# 2404 passed, 0 failed
+```
+
+| Group | Checked against |
+|-------|-----------------|
+| `is*`, `to*` | `<ctype.h>` for every value from -1 to 255 |
+| `mem*`, `bzero`, `calloc` | glibc, on the return value and every byte of the buffer, overlapping moves included |
+| `strlen`, `strchr`, `strrchr`, `strdup`, `strncmp`, `strlcpy`, `strlcat` | glibc, on several strings and buffer sizes |
+| `strnstr` | a BSD reference, since glibc has none |
+| `atoi` | glibc `atoi` on signs, whitespace, junk and the `int` limits |
+| `substr`, `strjoin`, `strtrim`, `split`, `itoa`, `strmapi` | expected results, edge cases included (empty strings, only separators, `INT_MIN`) |
+| `put*_fd` | what they write to a pipe |
+| `lst*` | building, mapping and clearing a list, and how many times `del` runs |
+
+The sanitizers turn silent memory errors into failures: reading one byte before a string,
+writing past a buffer, or signed overflow stop the run with the exact line.
+
+## The playground checks too
+
+The [playground](demo/) runs the same C code in WebAssembly and shows the reference
+result next to it, with a "same result" badge, the bytes each function wrote, and a heap
+check that every allocation was freed. Its Playwright test runs every function with its
+default inputs and expects a match.
+
+## Regression tests
+
+A bug fix comes with its own `tests/<name>_test.c` (for example `strtrim_test.c`, for a
+read before the start of the string). CI builds and runs each one under the same
+sanitizers.
