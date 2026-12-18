@@ -9,8 +9,9 @@ The copy is pinned to a release by `libft.lock`, and CI fails if the copy change
 ```bash
 # first time, or to upgrade
 curl -fsSL https://raw.githubusercontent.com/mlrcbsousa/libft/v2.0.0/sync.sh | sh -s 2.0.0
-# later upgrades use the vendored script
+# later upgrades use the vendored script (a tag, or a tag's version plus an exact commit)
 sh libft/sync.sh 2.1.0
+sh libft/sync.sh 2.1.0 1a2b3c4d…
 # in CI
 sh libft/sync.sh --check
 ```
@@ -18,9 +19,10 @@ sh libft/sync.sh --check
 `libft.lock` records the version and a hash of the copied files:
 
 ```text
-version=2.0.0
+version=2.0.1
 repo=mlrcbsousa/libft
-sha256=70e3128…
+ref=<commit>
+sha256=…
 ```
 
 In the project's Makefile:
@@ -49,4 +51,4 @@ edition it is, and corrections go to the publisher, not into one kitchen's copy.
 
 | Project | libft |
 |---------|-------|
-| ft_printf, push_swap, minitalk, fract-ol, cub3d, minishell | 2.0.0 (rolling out) |
+| ft_printf, push_swap, minitalk, fract-ol, cub3d, minishell | 2.0.1 (rolling out) |
