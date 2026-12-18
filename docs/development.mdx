@@ -16,9 +16,9 @@ description: Build, test and document libft. Make targets, CI and the docs site.
 
 ## CI
 
-- `.github/workflows/ci.yml`: build, `make test` and norminette on every push and pull request.
+- `.github/workflows/test.yml`: build, norminette, the regression tests and `make test` on every push and pull request.
 - `.github/workflows/pages.yml`: build the docs and the playground, run Playwright, deploy
-  `main` to GitHub Pages, then run Playwright again on the live site and check that it
+  `master` to GitHub Pages, then run Playwright again on the live site and check that it
   serves the deployed commit.
 
 ## Docs site

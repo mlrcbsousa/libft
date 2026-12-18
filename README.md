@@ -6,7 +6,7 @@ A C utility library written from scratch: the memory and string functions of the
 
 **[Try every function in the browser](https://mlrcbsousa.github.io/libft/demo/)** (the real C, compiled to WebAssembly) · **[Documentation](https://mlrcbsousa.github.io/libft/)**
 
-[![CI](https://github.com/mlrcbsousa/libft/actions/workflows/ci.yml/badge.svg)](https://github.com/mlrcbsousa/libft/actions/workflows/ci.yml)
+[![Tests](https://github.com/mlrcbsousa/libft/actions/workflows/test.yml/badge.svg)](https://github.com/mlrcbsousa/libft/actions/workflows/test.yml)
 [![Docs](https://github.com/mlrcbsousa/libft/actions/workflows/pages.yml/badge.svg)](https://github.com/mlrcbsousa/libft/actions/workflows/pages.yml)
 
 ![The playground running ft_split in WebAssembly](docs/assets/playground.png)

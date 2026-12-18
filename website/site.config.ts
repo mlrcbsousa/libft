@@ -3,7 +3,7 @@
 export const site = {
   name: "libft",
   repo: "mlrcbsousa/libft",
-  branch: "main",
+  branch: "master",
   // label shown as ~/<path> in the header, lowercase like the design system
   path: "libft",
   description: "A C utility library: memory, string, character, conversion, output and linked-list functions, tested against the C library and playable in the browser through WebAssembly.",

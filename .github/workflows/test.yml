@@ -21,3 +21,5 @@ jobs:
           for t in tests/*_test.c; do
             gcc -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno-sanitize-recover=all -I. "$t" *.c -o /tmp/t && /tmp/t
           done
+      - name: Every function against libc (ASan + UBSan)
+        run: make test

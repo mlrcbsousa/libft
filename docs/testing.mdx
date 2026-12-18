@@ -8,7 +8,7 @@ UndefinedBehaviorSanitizer:
 
 ```bash
 make test
-# 2412 passed, 0 failed (the count grows with new cases)
+# 2404 passed, 0 failed
 ```
 
 | Group | Checked against |
@@ -31,3 +31,9 @@ The [playground](demo/) runs the same C code in WebAssembly and shows the refere
 result next to it, with a "same result" badge, the bytes each function wrote, and a heap
 check that every allocation was freed. Its Playwright test runs every function with its
 default inputs and expects a match.
+
+## Regression tests
+
+A bug fix comes with its own `tests/<name>_test.c` (for example `strtrim_test.c`, for a
+read before the start of the string). CI builds and runs each one under the same
+sanitizers.
