@@ -1,0 +1,77 @@
+---
+title: Functions
+description: Every function in libft, grouped by what it does, with its prototype and behaviour.
+---
+
+All functions are declared in `libft.h`. The ones that return a new string or array
+allocate it with `malloc`; the caller frees it. Each one can be tried in the
+[playground](demo/).
+
+## Memory
+
+| Function | Does |
+|----------|------|
+| `void *ft_memset(void *b, int c, size_t len)` | fill `len` bytes with `c` |
+| `void ft_bzero(void *s, size_t n)` | fill `n` bytes with zero |
+| `void *ft_memcpy(void *dst, const void *src, size_t n)` | copy `n` bytes (no overlap) |
+| `void *ft_memccpy(void *dst, const void *src, int c, size_t n)` | copy until byte `c`; return the byte after it in `dst`, or `NULL` |
+| `void *ft_memmove(void *dst, const void *src, size_t len)` | copy `len` bytes, overlap allowed |
+| `void *ft_memchr(const void *s, int c, size_t n)` | first byte `c` in `n` bytes |
+| `int ft_memcmp(const void *s1, const void *s2, size_t n)` | compare as `unsigned char` |
+| `void *ft_calloc(size_t count, size_t size)` | allocate zeroed memory |
+
+## Strings
+
+| Function | Does |
+|----------|------|
+| `size_t ft_strlen(const char *s)` | length |
+| `size_t ft_strlcpy(char *dst, const char *src, size_t size)` | bounded copy, always NUL-terminated; returns `strlen(src)` |
+| `size_t ft_strlcat(char *dst, const char *src, size_t size)` | bounded append; returns the length it tried to create |
+| `char *ft_strchr(const char *s, int c)` / `ft_strrchr` | first / last `c` (`'\0'` finds the end) |
+| `char *ft_strnstr(const char *h, const char *n, size_t len)` | find `n` in the first `len` bytes of `h` |
+| `int ft_strncmp(const char *s1, const char *s2, size_t n)` | compare at most `n` characters |
+| `char *ft_strdup(const char *s)` | allocated copy |
+| `char *ft_strcpy(char *dst, const char *src)` | unbounded copy |
+| `char *ft_substr(char const *s, unsigned int start, size_t len)` | allocated substring |
+| `char *ft_strjoin(char const *s1, char const *s2)` | allocated concatenation |
+| `char *ft_strtrim(char const *s1, char const *set)` | allocated copy without `set` characters at both ends |
+| `char **ft_split(char const *s, char c)` | allocated `NULL`-terminated array of words |
+| `char *ft_strmapi(char const *s, char (*f)(unsigned int, char))` | allocated copy with `f(i, s[i])` applied |
+
+## Characters
+
+`ft_isalpha`, `ft_isdigit`, `ft_isalnum`, `ft_isascii`, `ft_isprint`, `ft_isspace`,
+`ft_toupper` and `ft_tolower` take an `int` and behave like `<ctype.h>` in the C locale.
+
+## Conversion
+
+| Function | Does |
+|----------|------|
+| `int ft_atoi(const char *str)` | skip whitespace, one optional sign, then digits |
+| `char *ft_itoa(int n)` | allocated decimal string, `INT_MIN` included |
+
+## Output
+
+`ft_putchar_fd`, `ft_putstr_fd`, `ft_putendl_fd` and `ft_putnbr_fd` write to a file
+descriptor with `write(2)`, no buffering.
+
+## Lists
+
+```c
+typedef struct s_list
+{
+    void          *content;
+    struct s_list *next;
+}   t_list;
+```
+
+| Function | Does |
+|----------|------|
+| `t_list *ft_lstnew(void *content)` | allocate a node |
+| `void ft_lstadd_front(t_list **lst, t_list *new)` / `ft_lstadd_back` | link a node at the start / end |
+| `int ft_lstsize(t_list *lst)` | count nodes |
+| `t_list *ft_lstlast(t_list *lst)` | last node |
+| `void ft_lstdelone(t_list *lst, void (*del)(void *))` | free one node and its content |
+| `void ft_lstclear(t_list **lst, void (*del)(void *))` | free the whole list, set `*lst` to `NULL` |
+| `void ft_lstiter(t_list *lst, void (*f)(void *))` | apply `f` to each content |
+| `t_list *ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))` | new list of `f(content)`; on failure free what was built |
