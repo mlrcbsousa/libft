@@ -53,3 +53,15 @@ test("a shared link restores the function and inputs @mobile", async ({ page, re
   await expect(page.locator("[data-version]")).toHaveText(v.version);
   if (process.env.EXPECT_SHA) expect(v.sha).toBe(process.env.EXPECT_SHA);
 });
+
+// iOS Safari zooms into a focused field whose font is under 16px and leaves the
+// page zoomed and shifted sideways. Every field must be at least 16px on phones.
+test("form fields are 16px or larger, so iOS does not zoom on focus @mobile", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobile", "phones only");
+  await page.goto("demo/");
+  const small = await page.locator("input:not([type=range]):not([type=checkbox]), select, textarea").evaluateAll((els) =>
+    els.filter((e) => (e as HTMLElement).offsetParent !== null || e.id === "line")
+      .map((e) => [e.id || e.tagName, parseFloat(getComputedStyle(e).fontSize)] as const)
+      .filter(([, px]) => px < 16));
+  expect(small).toEqual([]);
+});
