@@ -1,6 +1,6 @@
 # libft
 
-A C utility library written from scratch: the memory and string functions of the C standard library, allocating string helpers (`split`, `trim`, `join`, `itoa`), output to file descriptors, and a singly linked list. Later C projects build on it.
+A C utility library written from scratch: the memory and string functions of the C standard library, allocating string helpers (`split`, `trim`, `join`, `itoa`), number conversion in any base, `ft_printf`, `get_next_line`, output helpers, and a singly linked list with sorting. 80 functions; every other C project here vendors it at a pinned release.
 
 > Personal learning project: reimplementing the basics to understand them.
 
@@ -14,7 +14,7 @@ A C utility library written from scratch: the memory and string functions of the
 ## Quick start
 
 ```bash
-make bonus   # libft.a, list functions included
+make         # libft.a, all 80 functions
 make test    # every function against libc, with AddressSanitizer and UBSan
 make help    # all targets
 ```
@@ -32,7 +32,7 @@ int main(void)
 ```
 
 ```bash
-cc main.c -I. -L. -lft
+cc main.c -Iinclude -L. -lft
 ```
 
 ## Functions
@@ -42,11 +42,24 @@ cc main.c -I. -L. -lft
 | Memory | `memset` `bzero` `memcpy` `memccpy` `memmove` `memchr` `memcmp` `calloc` |
 | Strings | `strlen` `strlcpy` `strlcat` `strchr` `strrchr` `strnstr` `strncmp` `strdup` `strcpy` `substr` `strjoin` `strtrim` `split` `strmapi` |
 | Characters | `isalpha` `isdigit` `isalnum` `isascii` `isprint` `isspace` `toupper` `tolower` |
-| Conversion | `atoi` `itoa` |
-| Output | `putchar_fd` `putstr_fd` `putendl_fd` `putnbr_fd` |
-| Lists | `lstnew` `lstadd_front` `lstadd_back` `lstsize` `lstlast` `lstdelone` `lstclear` `lstiter` `lstmap` |
+| Checks | `isnumber` `isnumber_u` `isfloat` `ternary` |
+| Conversion | `atoi` `atol` `atof` `itoa` `uitoa` `ultoa_base` |
+| Math | `abs` `fabs` `pow` `ullen` `ullen_base` |
+| More strings | `strcmp` `streq` `strnchr` `strslen` `strsfree` `get_next_line` |
+| Output | `printf` `putchar` `putstr` `putendl` `putnbr_base` `putchar_fd` `putstr_fd` `putendl_fd` `putnbr_fd` |
+| Lists | `lstnew` `lstadd_front` `lstadd_back` `lstsize` `lstlast` `lstdelone` `lstclear` `lstiter` `lstmap` `lstat` `lstfind` `lstdup` `lstdup_int` `lstsort` `islstsorted_int` `lstmax_int` `lstmin_int` |
+| Files | `isfile` `isfile_ext` |
 
 All are prefixed `ft_`. Prototypes and behaviour: [function reference](https://mlrcbsousa.github.io/libft/functions/).
+
+## Use it in a project
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mlrcbsousa/libft/v2.0.0/sync.sh | sh -s 2.0.0   # vendors ./libft, writes libft.lock
+sh libft/sync.sh --check                                                                    # in CI: fails if the copy drifted
+```
+
+Change functions here, release, and re-sync; never edit a project's copy. See [CHANGELOG.md](CHANGELOG.md) and the [guide](https://mlrcbsousa.github.io/libft/projects/).
 
 ## Tests
 

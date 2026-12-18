@@ -1,18 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isalnum.c                                       :+:      :+:    :+:   */
+/*   ft_isnumber.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
+/*   By: msousa <msousa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2021/04/12 22:49:38 by msousa            #+#    #+#             */
-/*   Updated: 2021/04/12 22:49:47 by msousa           ###   ########.fr       */
+/*   Created: 2021/11/18 13:48:55 by msousa            #+#    #+#             */
+/*   Updated: 2022/02/10 18:55:57 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_isalnum(int c)
+t_bool	ft_isnumber(char *str)
 {
-	return (ft_isalpha(c) || ft_isdigit(c));
+	if (*str == '-')
+		str++;
+	return (ft_isnumber_u(str));
 }

@@ -1,16 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isdigit.c                                       :+:      :+:    :+:   */
+/*   ft_strnchr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2021/04/12 22:50:39 by msousa            #+#    #+#             */
-/*   Updated: 2021/04/12 22:50:45 by msousa           ###   ########.fr       */
+/*   Created: 2021/10/09 13:13:00 by msousa            #+#    #+#             */
+/*   Updated: 2021/10/09 13:17:29 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_isdigit(int c)
+int	ft_strnchr(const char *str, int c)
 {
-	return (c >= '0' && c <= '9');
+	int	index;
+
+	index = 0;
+	while (*str)
+	{
+		if (*str++ == (char)c)
+			return (index);
+		index++;
+	}
+	return (-1);
 }

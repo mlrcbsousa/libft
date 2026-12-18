@@ -75,3 +75,33 @@ typedef struct s_list
 | `void ft_lstclear(t_list **lst, void (*del)(void *))` | free the whole list, set `*lst` to `NULL` |
 | `void ft_lstiter(t_list *lst, void (*f)(void *))` | apply `f` to each content |
 | `t_list *ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))` | new list of `f(content)`; on failure free what was built |
+
+## Added in v2
+
+Functions that later projects needed, merged back from their copies. Sources are grouped
+by category in `src/<category>/`.
+
+| Category | Function | Does |
+|----------|----------|------|
+| boolean | `t_bool ft_isspace(char c)` | space, `\t`, `\n`, `\v`, `\f` or `\r` |
+| boolean | `t_bool ft_isnumber(char *s)` / `ft_isnumber_u` | optional `-` then digits / digits only |
+| boolean | `t_bool ft_isfloat(char *s)` | `-1.5`, `3`, `.5`; not `1.` or `1.2.3` |
+| boolean | `int ft_ternary(t_bool c, int a, int b)` | `c ? a : b` as a function |
+| convert | `long ft_atol(const char *s)` | like `ft_atoi`, for `long`; overflow returns -1 (or 0 if negative) |
+| convert | `double ft_atof(char *s)` | decimal string to `double` |
+| convert | `char *ft_uitoa(unsigned int n)` | allocated decimal string |
+| convert | `char *ft_ultoa_base(unsigned long n, char *radix)` | allocated string in any base: `HEX`, `HEXU`, `BINARY`, `OCTAL` |
+| math | `ft_abs`, `ft_fabs`, `long ft_pow(int nb, int p)` | absolute values, integer power |
+| math | `size_t ft_ullen(unsigned long n)` / `ft_ullen_base` | number of digits |
+| string | `ft_strcmp`, `t_bool ft_streq(a, b)` | compare; equal and both non-`NULL` |
+| string | `int ft_strnchr(const char *s, int c)` | index of `c`, or -1 |
+| string | `size_t ft_strslen(char **strs)` / `void ft_strsfree(char **strs)` | count / free a `NULL`-terminated array (like `ft_split`'s) |
+| string | `int get_next_line(int fd, char **line)` | read one line without the newline; 1 line, 0 end of file, -1 error |
+| print | `int ft_printf(const char *fmt, ...)` | `%c %s %p %d %i %u %x %X %%`, see [ft_printf](https://mlrcbsousa.github.io/ft_printf/) |
+| print | `ft_putchar`, `ft_putstr`, `ft_putendl`, `ft_putnbr_base(n, radix)` | write to standard output |
+| list | `ft_lstat(l, i)`, `ft_lstfind(l, data, cmp)` | node at index / first node where `cmp` is true |
+| list | `ft_lstdup` / `ft_lstdup_int` | shallow copy / copy with new `int` contents |
+| list | `ft_lstsort(l, start, end)`, `ft_islstsorted_int(l)` | quicksort of `int` contents in place / check |
+| list | `ft_lstmax_int(l)`, `ft_lstmin_int(l)` | content pointer of the largest / smallest `int` |
+| file | `t_bool ft_isfile(char *path)`, `ft_isfile_ext(path, ".cub")` | opens for reading / has that extension |
+
