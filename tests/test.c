@@ -4,7 +4,7 @@
 ** so out-of-bounds reads and writes fail the run.
 */
 #define _GNU_SOURCE
-#include "../libft.h"
+#include "libft.h"
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
@@ -260,6 +260,8 @@ static void	test_list(void)
 	CHECK(l == NULL && m == NULL && g_freed == 6, "lstclear freed %d of 6", g_freed);
 }
 
+#include "extra.c"
+
 int	main(void)
 {
 	test_ctype();
@@ -269,6 +271,7 @@ int	main(void)
 	test_part2();
 	test_fd();
 	test_list();
+	test_extra();
 	printf("\n%d passed, %d failed\n", g_pass, g_fail);
 	return (g_fail != 0);
 }

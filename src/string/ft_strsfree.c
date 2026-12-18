@@ -1,17 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isspace_bonus.c                                 :+:      :+:    :+:   */
+/*   ft_strsfree.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: msousa <mlrcbsousa@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2021/04/13 14:05:19 by msousa            #+#    #+#             */
-/*   Updated: 2021/04/13 14:06:36 by msousa           ###   ########.fr       */
+/*   Created: 2022/05/07 15:41:11 by msousa            #+#    #+#             */
+/*   Updated: 2022/05/07 15:41:36 by msousa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_isspace(char c)
+#include "libft.h"
+
+void	ft_strsfree(char **strs)
 {
-	return (c == '\f' || c == '\n' || c == '\r' || c == '\t' || c == '\v'
-		|| c == ' ');
+	char	**tmp;
+
+	if (!strs)
+		return ;
+	tmp = strs;
+	while (*strs)
+		free(*strs++);
+	free(tmp);
 }

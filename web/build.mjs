@@ -6,11 +6,14 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } fro
 import { execFileSync } from "node:child_process";
 import { build } from "esbuild";
 
-const sources = readdirSync("..").filter((f) => /^ft_.*\.c$/.test(f)).sort().map((f) => `../${f}`);
+// Every function except the ones that need files (open/read): file/ and get_next_line.
+const sources = readdirSync("../src", { recursive: true })
+  .filter((f) => f.endsWith(".c") && !f.startsWith("file/") && !f.endsWith("get_next_line.c"))
+  .sort().map((f) => `../src/${f}`);
 mkdirSync("dist", { recursive: true });
 execFileSync(process.env.CLANG ?? "clang", [
-  "--target=wasm32", "-O2", "-nostdlib", "-ffreestanding", "-fno-builtin", "-Wall", "-Wextra", "-Werror",
-  "-I", "wasm/include", "-I", "..",
+  "--target=wasm32", "-std=gnu17", "-O2", "-nostdlib", "-ffreestanding", "-fno-builtin", "-Wall", "-Wextra", "-Werror",
+  "-I", "wasm/include", "-I", "../include",
   "-Wl,--no-entry", "-Wl,--export-all", "-Wl,--export-table", "-Wl,--allow-undefined",
   "-o", "dist/libft.wasm", "wasm/runtime.c", "wasm/playground.c", ...sources,
 ], { stdio: "inherit" });

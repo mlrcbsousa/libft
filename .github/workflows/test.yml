@@ -13,13 +13,20 @@ jobs:
       - name: Install norminette
         run: pip install norminette
       - name: Build
-        run: make all bonus
+        run: make
       - name: Style
-        run: norminette *.c libft.h
+        run: norminette src include
       - name: Regression tests (ASan + UBSan)
         run: |
           for t in tests/*_test.c; do
-            gcc -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno-sanitize-recover=all -I. "$t" *.c -o /tmp/t && /tmp/t
+            gcc -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno-sanitize-recover=all -Iinclude "$t" $(find src -name "*.c") -o /tmp/t && /tmp/t
           done
       - name: Every function against libc (ASan + UBSan)
         run: make test
+      - name: sync.sh vendors a working copy and catches drift
+        run: |
+          mkdir -p /tmp/p && cd /tmp/p
+          LIBFT_SRC=$GITHUB_WORKSPACE sh $GITHUB_WORKSPACE/sync.sh "$(cat $GITHUB_WORKSPACE/VERSION)"
+          sh libft/sync.sh --check && make -C libft
+          echo "/* edit */" >> libft/src/math/ft_abs.c
+          ! sh libft/sync.sh --check

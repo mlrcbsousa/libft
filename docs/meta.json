@@ -1,4 +1,11 @@
 {
   "title": "libft",
-  "pages": ["index", "functions", "testing", "web", "development"]
+  "pages": [
+    "index",
+    "functions",
+    "projects",
+    "testing",
+    "web",
+    "development"
+  ]
 }
