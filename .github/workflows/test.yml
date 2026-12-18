@@ -1,0 +1,23 @@
+name: test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install norminette
+        run: pip install norminette
+      - name: Build
+        run: make all bonus
+      - name: Style
+        run: norminette *.c libft.h
+      - name: Regression tests (ASan + UBSan)
+        run: |
+          for t in tests/*_test.c; do
+            gcc -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno-sanitize-recover=all -I. "$t" *.c -o /tmp/t && /tmp/t
+          done
