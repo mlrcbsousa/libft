@@ -49,6 +49,13 @@ edition it is, and corrections go to the publisher, not into one kitchen's copy.
 
 ## Which project uses which version
 
-| Project | libft |
-|---------|-------|
-| ft_printf, push_swap, minitalk, fract-ol, cub3d, minishell | 2.0.1 (rolling out) |
+| Project | libft | Note |
+|---------|-------|------|
+| [ft_printf](https://github.com/mlrcbsousa/ft_printf) | 2.0.1 | builds its own ft_printf and leaves `src/print/ft_printf*.c` out |
+| [push_swap](https://github.com/mlrcbsousa/push_swap) | 2.0.1 | also compiled to WebAssembly for the visualiser |
+| [minitalk](https://github.com/mlrcbsousa/minitalk) | 2.0.1 | |
+| [minishell](https://github.com/mlrcbsousa/minishell) | 2.0.1 | |
+| [fract-ol](https://github.com/mlrcbsousa/fract-ol) | 2.0.1 | |
+| [cub3d](https://github.com/mlrcbsousa/cub3d) | 2.0.1 | |
+
+Each project's `libft.lock` is the source of truth; this table is updated with each sync.
