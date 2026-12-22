@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// The playground runs libft compiled to WebAssembly. Every function, with its
+// The playground runs c-stdlib compiled to WebAssembly. Every function, with its
 // default inputs, must give the same result as the reference and free all memory.
 
 test.beforeEach(async ({ page }) => {

@@ -3,11 +3,11 @@
 ## 2.0.1
 
 - `sync.sh <version> <commit>` vendors an exact commit, and `libft.lock` records it as `ref=`, so a
-  project can pin libft before the release tag exists. Functions are unchanged from 2.0.0.
+  project can pin the library before the release tag exists. Functions are unchanged from 2.0.0.
 
 ## 2.0.0
 
-One libft for every C project, merged from the copies that later projects carried.
+One library for every C project, merged from the copies that later projects carried.
 
 - 80 functions (was 45), grouped in `src/<category>/`: boolean, convert, file, list, math,
   memory, print, string. Headers in `include/`.

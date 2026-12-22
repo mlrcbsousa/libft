@@ -1,13 +1,13 @@
-# libft
+# c-stdlib
 
-A C utility library written from scratch: the memory and string functions of the C standard library, allocating string helpers (`split`, `trim`, `join`, `itoa`), number conversion in any base, `ft_printf`, `get_next_line`, output helpers, and a singly linked list with sorting. 80 functions; every other C project here vendors it at a pinned release.
+A C utility library written from scratch: the memory and string functions of the C standard library, allocating string helpers (`split`, `trim`, `join`, `itoa`), number conversion in any base, a `printf`, a line reader, output helpers, and a singly linked list with sorting. 80 functions; every other C project here vendors it at a pinned release. The build keeps the historical file names: it produces `libft.a`, the header is `libft.h`, functions are prefixed `ft_`, and projects vendor it into `libft/`.
 
 > Personal learning project: reimplementing the basics to understand them.
 
-**[Try every function in the browser](https://mlrcbsousa.github.io/libft/demo/)** (the real C, compiled to WebAssembly) · **[Documentation](https://mlrcbsousa.github.io/libft/)**
+**[Try every function in the browser](https://mlrcbsousa.github.io/c-stdlib/demo/)** (the real C, compiled to WebAssembly) · **[Documentation](https://mlrcbsousa.github.io/c-stdlib/)**
 
-[![Tests](https://github.com/mlrcbsousa/libft/actions/workflows/test.yml/badge.svg)](https://github.com/mlrcbsousa/libft/actions/workflows/test.yml)
-[![Docs](https://github.com/mlrcbsousa/libft/actions/workflows/pages.yml/badge.svg)](https://github.com/mlrcbsousa/libft/actions/workflows/pages.yml)
+[![Tests](https://github.com/mlrcbsousa/c-stdlib/actions/workflows/test.yml/badge.svg)](https://github.com/mlrcbsousa/c-stdlib/actions/workflows/test.yml)
+[![Docs](https://github.com/mlrcbsousa/c-stdlib/actions/workflows/pages.yml/badge.svg)](https://github.com/mlrcbsousa/c-stdlib/actions/workflows/pages.yml)
 
 ![The playground running ft_split in WebAssembly](docs/assets/playground.png)
 
@@ -24,7 +24,7 @@ make help    # all targets
 
 int main(void)
 {
-    char **words = ft_split("hello from libft", ' ');
+    char **words = ft_split("hello from c-stdlib", ' ');
 
     for (int i = 0; words[i]; i++)
         ft_putendl_fd(words[i], 1);
@@ -45,21 +45,21 @@ cc main.c -Iinclude -L. -lft
 | Checks | `isnumber` `isnumber_u` `isfloat` `ternary` |
 | Conversion | `atoi` `atol` `atof` `itoa` `uitoa` `ultoa_base` |
 | Math | `abs` `fabs` `pow` `ullen` `ullen_base` |
-| More strings | `strcmp` `streq` `strnchr` `strslen` `strsfree` `get_next_line` |
+| More strings | `strcmp` `streq` `strnchr` `strslen` `strsfree` `get_next_line` (line reader) |
 | Output | `printf` `putchar` `putstr` `putendl` `putnbr_base` `putchar_fd` `putstr_fd` `putendl_fd` `putnbr_fd` |
 | Lists | `lstnew` `lstadd_front` `lstadd_back` `lstsize` `lstlast` `lstdelone` `lstclear` `lstiter` `lstmap` `lstat` `lstfind` `lstdup` `lstdup_int` `lstsort` `islstsorted_int` `lstmax_int` `lstmin_int` |
 | Files | `isfile` `isfile_ext` |
 
-All are prefixed `ft_`. Prototypes and behaviour: [function reference](https://mlrcbsousa.github.io/libft/functions/).
+All are prefixed `ft_`. Prototypes and behaviour: [function reference](https://mlrcbsousa.github.io/c-stdlib/functions/).
 
 ## Use it in a project
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/mlrcbsousa/libft/v2.0.0/sync.sh | sh -s 2.0.0   # vendors ./libft, writes libft.lock
+curl -fsSL https://raw.githubusercontent.com/mlrcbsousa/c-stdlib/v2.0.0/sync.sh | sh -s 2.0.0   # vendors ./libft, writes libft.lock
 sh libft/sync.sh --check                                                                    # in CI: fails if the copy drifted
 ```
 
-Change functions here, release, and re-sync; never edit a project's copy. See [CHANGELOG.md](CHANGELOG.md) and the [guide](https://mlrcbsousa.github.io/libft/projects/).
+Change functions here, release, and re-sync; never edit a project's copy. See [CHANGELOG.md](CHANGELOG.md) and the [guide](https://mlrcbsousa.github.io/c-stdlib/projects/).
 
 ## Tests
 
@@ -68,3 +68,7 @@ Change functions here, release, and re-sync; never edit a project's copy. See [C
 ## Browser playground
 
 `web/` compiles the same C sources with `clang --target=wasm32`, with no emscripten: `web/wasm/runtime.c` supplies `malloc`, `free` and `write`. The page shows the C result next to a reference, the bytes each call wrote, and whether every allocation was freed. Build it with `make web` (needs clang and lld).
+
+## AI usage
+
+An AI assistant helped with the documentation, the tests, the browser playground and explanations of the code.

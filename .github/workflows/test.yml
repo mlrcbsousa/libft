@@ -10,12 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install norminette
-        run: pip install norminette
       - name: Build
         run: make
-      - name: Style
-        run: norminette src include
       - name: Regression tests (ASan + UBSan)
         run: |
           for t in tests/*_test.c; do

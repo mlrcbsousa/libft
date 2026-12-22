@@ -1,4 +1,4 @@
-// Loads libft compiled to WebAssembly (the real C, built by build.mjs with
+// Loads c-stdlib compiled to WebAssembly (the real C, built by build.mjs with
 // clang --target=wasm32) and gives typed helpers to move strings and bytes
 // across the boundary.
 

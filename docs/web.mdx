@@ -1,6 +1,6 @@
 ---
 title: Playground
-description: Every libft function in the browser. The C sources compiled to WebAssembly with clang, next to a reference result and a byte view.
+description: Every c-stdlib function in the browser. The C sources compiled to WebAssembly with clang, next to a reference result and a byte view.
 ---
 
 [Open the playground](demo/). Pick a function, change its inputs, and compare what the C
@@ -11,7 +11,7 @@ differences in red. **Share** copies a link to the function with your inputs.
 
 ## The real C, not a port
 
-Other browser demos in this collection are TypeScript ports. libft needs almost
+Other browser demos in this collection are TypeScript ports. c-stdlib needs almost
 nothing from the operating system, so the browser runs the actual C:
 
 ```bash
@@ -22,7 +22,7 @@ clang --target=wasm32 -O2 -nostdlib -ffreestanding -fno-builtin \
 
 - No emscripten and no C library: `web/wasm/include/` has tiny stand-ins for the headers
   `libft.h` includes.
-- `web/wasm/runtime.c` provides the three things libft uses from the system: `malloc` and
+- `web/wasm/runtime.c` provides the three things the library uses from the system: `malloc` and
   `free` (a first-fit free list on WebAssembly memory, which also counts live blocks for
   the leak check) and `write` (handed to JavaScript, which shows fd 1 in the page).
 - `web/wasm/playground.c` holds the callbacks for `ft_strmapi` and `ft_lstmap`, since

@@ -1,7 +1,7 @@
 [
   {
     "out": "../docs/assets/og.jpg",
-    "path": "libft",
+    "path": "c-stdlib",
     "title": ["The C library,", "from scratch."],
     "meta": "C · 45 functions · tested against glibc",
     "image": "../docs/assets/playground.png",
@@ -9,9 +9,9 @@
   },
   {
     "out": "../docs/assets/og-demo.jpg",
-    "path": "libft/demo",
+    "path": "c-stdlib/demo",
     "title": ["Real C, in", "your browser."],
-    "meta": "libft playground · WebAssembly, no emscripten",
+    "meta": "c-stdlib playground · WebAssembly, no emscripten",
     "image": "../docs/assets/playground.png",
     "position": "32% 22%"
   }

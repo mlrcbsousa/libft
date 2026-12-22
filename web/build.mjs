@@ -1,5 +1,5 @@
 // Build one self-contained index.html:
-// 1. compile libft's C sources to WebAssembly with clang (no emscripten: libft
+// 1. compile c-stdlib's C sources to WebAssembly with clang (no emscripten: the library
 //    only needs malloc, free and write, which web/wasm/runtime.c provides),
 // 2. embed the .wasm as base64, 3. type-check and bundle, 4. inline into the page.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from "node:fs";
@@ -27,7 +27,7 @@ const git = (...a) => { try { return execFileSync("git", a, { encoding: "utf8" }
 const sha = process.env.GITHUB_SHA || git("rev-parse", "HEAD") || "unknown";
 const version = git("describe", "--tags", "--always", "--dirty") || sha.slice(0, 7);
 const stamp = { version, sha, built: new Date().toISOString() };
-const siteUrl = (process.env.SITE_URL ?? "https://mlrcbsousa.github.io/libft").replace(/\/$/, "");
+const siteUrl = (process.env.SITE_URL ?? "https://mlrcbsousa.github.io/c-stdlib").replace(/\/$/, "");
 
 execFileSync("npx", ["tsc", "--noEmit"], { stdio: "inherit" });
 const out = await build({ entryPoints: ["src/boot.ts"], bundle: true, format: "esm", minify: true, write: false, target: "es2022" });

@@ -1,5 +1,5 @@
 /*
-** Tests for libft: every function against the C library where one exists,
+** Tests for c-stdlib: every function against the C library where one exists,
 ** and against expected values elsewhere. Build with sanitizers (make test)
 ** so out-of-bounds reads and writes fail the run.
 */

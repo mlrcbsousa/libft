@@ -1,14 +1,14 @@
 ---
 title: Use it in a project
-description: How every C project pulls in libft at a pinned release, and how CI stops the copies from drifting apart.
+description: How every C project pulls in c-stdlib at a pinned release, and how CI stops the copies from drifting apart.
 ---
 
-Each project keeps a copy of libft in `libft/`, so it builds offline with a plain `make`.
+Each project keeps a copy of c-stdlib in `libft/` (the folder keeps the library's file name), so it builds offline with a plain `make`.
 The copy is pinned to a release by `libft.lock`, and CI fails if the copy changes.
 
 ```bash
 # first time, or to upgrade
-curl -fsSL https://raw.githubusercontent.com/mlrcbsousa/libft/v2.0.0/sync.sh | sh -s 2.0.0
+curl -fsSL https://raw.githubusercontent.com/mlrcbsousa/c-stdlib/v2.0.0/sync.sh | sh -s 2.0.0
 # later upgrades use the vendored script (a tag, or a tag's version plus an exact commit)
 sh libft/sync.sh 2.1.0
 sh libft/sync.sh 2.1.0 1a2b3c4d…
@@ -20,7 +20,7 @@ sh libft/sync.sh --check
 
 ```text
 version=2.0.1
-repo=mlrcbsousa/libft
+repo=mlrcbsousa/c-stdlib
 ref=<commit>
 sha256=…
 ```
@@ -36,11 +36,11 @@ $(NAME): $(OBJS)
 	$(CC) $(OBJS) -L $(LIBFT) -lft -o $@
 ```
 
-## Changing libft
+## Changing c-stdlib
 
 Never edit a project's `libft/` copy: the drift check fails. Instead:
 
-1. Change and test the function here, in `mlrcbsousa/libft`.
+1. Change and test the function here, in `mlrcbsousa/c-stdlib`.
 2. Bump `VERSION` and tag the release (`v2.1.0`).
 3. Run `sh libft/sync.sh 2.1.0` in each project and let its tests run.
 
@@ -49,13 +49,13 @@ edition it is, and corrections go to the publisher, not into one kitchen's copy.
 
 ## Which project uses which version
 
-| Project | libft | Note |
+| Project | c-stdlib | Note |
 |---------|-------|------|
-| [ft_printf](https://github.com/mlrcbsousa/ft_printf) | 2.0.1 | builds its own ft_printf and leaves `src/print/ft_printf*.c` out |
-| [push_swap](https://github.com/mlrcbsousa/push_swap) | 2.0.1 | also compiled to WebAssembly for the visualiser |
-| [minitalk](https://github.com/mlrcbsousa/minitalk) | 2.0.1 | |
-| [minishell](https://github.com/mlrcbsousa/minishell) | 2.0.1 | |
-| [fract-ol](https://github.com/mlrcbsousa/fract-ol) | 2.0.1 | |
-| [cub3d](https://github.com/mlrcbsousa/cub3d) | 2.0.1 | |
+| [variadic-printf](https://github.com/mlrcbsousa/variadic-printf) | 2.0.1 | builds its own `ft_printf` and leaves `src/print/ft_printf*.c` out |
+| [stack-sort](https://github.com/mlrcbsousa/stack-sort) | 2.0.1 | also compiled to WebAssembly for the visualiser |
+| [signal-bits](https://github.com/mlrcbsousa/signal-bits) | 2.0.1 | |
+| [unix-shell](https://github.com/mlrcbsousa/unix-shell) | 2.0.1 | |
+| [fractals](https://github.com/mlrcbsousa/fractals) | 2.0.1 | |
+| [raycaster](https://github.com/mlrcbsousa/raycaster) | 2.0.1 | |
 
 Each project's `libft.lock` is the source of truth; this table is updated with each sync.
