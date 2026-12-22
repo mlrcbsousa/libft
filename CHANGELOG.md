@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.2
+
+- Published as c-stdlib: source files carry no school banner, `sync.sh` fetches from `mlrcbsousa/c-stdlib`,
+  and the style-checker step is gone. Functions are unchanged from 2.0.1.
+
 ## 2.0.1
 
 - `sync.sh <version> <commit>` vendors an exact commit, and `libft.lock` records it as `ref=`, so a
