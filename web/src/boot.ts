@@ -48,7 +48,7 @@ function render(fn: Fn, values: Record<string, string>) {
   heap.release();
   const same = r.c === r.ref;
   const rows: Node[] = [
-    el("div", { className: "row" }, el("span", { className: "k" }, "libft (C → WebAssembly)"), el("code", { className: "v", textContent: r.c })),
+    el("div", { className: "row" }, el("span", { className: "k" }, "c-stdlib (C → WebAssembly)"), el("code", { className: "v", textContent: r.c })),
     el("div", { className: "row" }, el("span", { className: "k" }, "reference"), el("code", { className: "v", textContent: r.ref })),
   ];
   const badge = el("p", { className: same ? "ok" : "bad", textContent: same ? "✓ same result" : "✗ different result" });
@@ -92,7 +92,7 @@ function show(name: string, params = new URLSearchParams()) {
     el("section", { id: "result", ariaLive: "polite" }),
   );
   render(fn, values);
-  document.title = `${fn.name} · libft playground`;
+  document.title = `${fn.name} · c-stdlib playground`;
 }
 
 function route() {

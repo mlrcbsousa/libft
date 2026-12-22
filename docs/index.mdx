@@ -4,13 +4,13 @@ description: A C utility library written from scratch. Memory, string, character
 ---
 
 <Hero
-  label="libft"
+  label="c-stdlib"
   title={<>The C library,<br />from scratch.</>}
-  lead="80 functions written from first principles: the memory and string functions of the C standard library, string helpers like split and trim, number conversion in any base, printf, get_next_line, and a singly linked list with sorting. Every other C project here pulls it in at a pinned version."
+  lead="80 functions written from first principles: the memory and string functions of the C standard library, string helpers like split and trim, number conversion in any base, printf, a line reader, and a singly linked list with sorting. Every other C project here pulls it in at a pinned version."
   image="assets/playground.png"
   imageAlt="The browser playground running ft_split, compiled to WebAssembly"
   demo="demo/"
-  github="https://github.com/mlrcbsousa/libft"
+  github="https://github.com/mlrcbsousa/c-stdlib"
 />
 
 <Spec items={[["language", "C"], ["output", "libft.a static library"], ["functions", "80"], ["version", "2.0.0"], ["browser build", "WebAssembly, no emscripten"]]} />
@@ -18,7 +18,7 @@ description: A C utility library written from scratch. Memory, string, character
 ## Quick start
 
 ```bash
-git clone https://github.com/mlrcbsousa/libft.git && cd libft
+git clone https://github.com/mlrcbsousa/c-stdlib.git && cd c-stdlib
 make         # builds libft.a (all 80 functions)
 make test    # checks every function against the C library, with sanitizers
 ```
@@ -30,7 +30,7 @@ Use it from another project:
 
 int main(void)
 {
-    char **words = ft_split("hello from libft", ' ');
+    char **words = ft_split("hello from c-stdlib", ' ');
 
     for (int i = 0; words[i]; i++)
         ft_putendl_fd(words[i], 1);
@@ -38,7 +38,7 @@ int main(void)
 ```
 
 ```bash
-cc main.c -I path/to/libft/include -L path/to/libft -lft
+cc main.c -I path/to/c-stdlib/include -L path/to/c-stdlib -lft
 ```
 
 Or [try every function in the browser](demo/): the same C sources, compiled to WebAssembly.

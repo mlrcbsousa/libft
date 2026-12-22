@@ -1,6 +1,6 @@
-// Every libft function as a playground card: its inputs, how to call the C
+// Every c-stdlib function as a playground card: its inputs, how to call the C
 // version through WebAssembly, and a JavaScript reference that follows the C
-// standard library (or the subject's description where libc has no match).
+// standard library (or the brief's description where libc has no match).
 import type { Heap } from "./wasm";
 
 export type Kind = "str" | "int" | "char" | "size";
@@ -72,7 +72,7 @@ export const FUNCTIONS: Fn[] = [
   {
     name: "ft_memcpy", group: "Memory", proto: "void *ft_memcpy(void *dst, const void *src, size_t n)",
     doc: "Copies n bytes from src to dst. The areas must not overlap: use ft_memmove when they might.",
-    args: [{ name: "src", kind: "str", value: "libft" }, { name: "n", kind: "size", value: "5" }],
+    args: [{ name: "src", kind: "str", value: "hello" }, { name: "n", kind: "size", value: "5" }],
     run(h, a) {
       const n = int(a.n), src = h.str(a.src, 16);
       const { r, p, bytes } = bytesCase(h, 12, "", (p) => h.lib.ft_memcpy(p, src, n), (b) => (b.set(enc(a.src + "\0").slice(0, n)), 0), "dst");
