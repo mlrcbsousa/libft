@@ -8,7 +8,7 @@ The copy is pinned to a release by `libft.lock`, and CI fails if the copy change
 
 ```bash
 # first time, or to upgrade
-curl -fsSL https://raw.githubusercontent.com/mlrcbsousa/c-stdlib/v2.0.0/sync.sh | sh -s 2.0.0
+curl -fsSL https://raw.githubusercontent.com/manuel-software/c-stdlib/v2.0.3/sync.sh | sh -s 2.0.3
 # later upgrades use the vendored script (a tag, or a tag's version plus an exact commit)
 sh libft/sync.sh 2.1.0
 sh libft/sync.sh 2.1.0 1a2b3c4d…
@@ -20,7 +20,7 @@ sh libft/sync.sh --check
 
 ```text
 version=2.0.2
-repo=mlrcbsousa/c-stdlib
+repo=manuel-software/c-stdlib
 ref=<commit>
 sha256=…
 ```
@@ -40,7 +40,7 @@ $(NAME): $(OBJS)
 
 Never edit a project's `libft/` copy: the drift check fails. Instead:
 
-1. Change and test the function here, in `mlrcbsousa/c-stdlib`.
+1. Change and test the function here, in `manuel-software/c-stdlib`.
 2. Bump `VERSION` and tag the release (`v2.1.0`).
 3. Run `sh libft/sync.sh 2.1.0` in each project and let its tests run.
 
@@ -51,11 +51,11 @@ edition it is, and corrections go to the publisher, not into one kitchen's copy.
 
 | Project | c-stdlib | Note |
 |---------|-------|------|
-| [variadic-printf](https://github.com/mlrcbsousa/variadic-printf) | 2.0.2 | builds its own `ft_printf` and leaves `src/print/ft_printf*.c` out |
-| [stack-sort](https://github.com/mlrcbsousa/stack-sort) | 2.0.2 | also compiled to WebAssembly for the visualiser |
-| [signal-bits](https://github.com/mlrcbsousa/signal-bits) | 2.0.2 | |
-| [unix-shell](https://github.com/mlrcbsousa/unix-shell) | 2.0.2 | |
-| [fractals](https://github.com/mlrcbsousa/fractals) | 2.0.2 | |
-| [raycaster](https://github.com/mlrcbsousa/raycaster) | 2.0.2 | |
+| [variadic-printf](https://github.com/manuel-software/variadic-printf) | 2.0.2 | builds its own `ft_printf` and leaves `src/print/ft_printf*.c` out |
+| [stack-sort](https://github.com/manuel-software/stack-sort) | 2.0.2 | also compiled to WebAssembly for the visualiser |
+| [signal-bits](https://github.com/manuel-software/signal-bits) | 2.0.2 | |
+| [unix-shell](https://github.com/manuel-software/unix-shell) | 2.0.2 | |
+| [fractals](https://github.com/manuel-software/fractals) | 2.0.2 | |
+| [raycaster](https://github.com/manuel-software/raycaster) | 2.0.2 | |
 
 Each project's `libft.lock` is the source of truth; this table is updated with each sync.

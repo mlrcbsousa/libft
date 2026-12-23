@@ -27,7 +27,7 @@ const git = (...a) => { try { return execFileSync("git", a, { encoding: "utf8" }
 const sha = process.env.GITHUB_SHA || git("rev-parse", "HEAD") || "unknown";
 const version = git("describe", "--tags", "--always", "--dirty") || sha.slice(0, 7);
 const stamp = { version, sha, built: new Date().toISOString() };
-const siteUrl = (process.env.SITE_URL ?? "https://mlrcbsousa.github.io/c-stdlib").replace(/\/$/, "");
+const siteUrl = (process.env.SITE_URL ?? "https://c-stdlib.manuel.software/").replace(/\/$/, "");
 
 execFileSync("npx", ["tsc", "--noEmit"], { stdio: "inherit" });
 const out = await build({ entryPoints: ["src/boot.ts"], bundle: true, format: "esm", minify: true, write: false, target: "es2022" });

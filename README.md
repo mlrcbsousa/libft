@@ -4,10 +4,10 @@ A C utility library written from scratch: the memory and string functions of the
 
 > Personal learning project: reimplementing the basics to understand them.
 
-**[Try every function in the browser](https://mlrcbsousa.github.io/c-stdlib/demo/)** (the real C, compiled to WebAssembly) · **[Documentation](https://mlrcbsousa.github.io/c-stdlib/)**
+**[Try every function in the browser](https://c-stdlib.manuel.software/demo/)** (the real C, compiled to WebAssembly) · **[Documentation](https://c-stdlib.manuel.software/)**
 
-[![Tests](https://github.com/mlrcbsousa/c-stdlib/actions/workflows/test.yml/badge.svg)](https://github.com/mlrcbsousa/c-stdlib/actions/workflows/test.yml)
-[![Docs](https://github.com/mlrcbsousa/c-stdlib/actions/workflows/pages.yml/badge.svg)](https://github.com/mlrcbsousa/c-stdlib/actions/workflows/pages.yml)
+[![Tests](https://github.com/manuel-software/c-stdlib/actions/workflows/test.yml/badge.svg)](https://github.com/manuel-software/c-stdlib/actions/workflows/test.yml)
+[![Docs](https://github.com/manuel-software/c-stdlib/actions/workflows/pages.yml/badge.svg)](https://github.com/manuel-software/c-stdlib/actions/workflows/pages.yml)
 
 ![The playground running ft_split in WebAssembly](docs/assets/playground.png)
 
@@ -50,16 +50,16 @@ cc main.c -Iinclude -L. -lft
 | Lists | `lstnew` `lstadd_front` `lstadd_back` `lstsize` `lstlast` `lstdelone` `lstclear` `lstiter` `lstmap` `lstat` `lstfind` `lstdup` `lstdup_int` `lstsort` `islstsorted_int` `lstmax_int` `lstmin_int` |
 | Files | `isfile` `isfile_ext` |
 
-All are prefixed `ft_`. Prototypes and behaviour: [function reference](https://mlrcbsousa.github.io/c-stdlib/functions/).
+All are prefixed `ft_`. Prototypes and behaviour: [function reference](https://c-stdlib.manuel.software/functions/).
 
 ## Use it in a project
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/mlrcbsousa/c-stdlib/v2.0.0/sync.sh | sh -s 2.0.0   # vendors ./libft, writes libft.lock
+curl -fsSL https://raw.githubusercontent.com/manuel-software/c-stdlib/v2.0.3/sync.sh | sh -s 2.0.3   # vendors ./libft, writes libft.lock
 sh libft/sync.sh --check                                                                    # in CI: fails if the copy drifted
 ```
 
-Change functions here, release, and re-sync; never edit a project's copy. See [CHANGELOG.md](CHANGELOG.md) and the [guide](https://mlrcbsousa.github.io/c-stdlib/projects/).
+Change functions here, release, and re-sync; never edit a project's copy. See [CHANGELOG.md](CHANGELOG.md) and the [guide](https://c-stdlib.manuel.software/projects/).
 
 ## Tests
 
