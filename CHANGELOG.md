@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.3
+
+- The library moved to the `manuel-software` organisation: `sync.sh` fetches from `manuel-software/c-stdlib`
+  by default, and the docs link the new addresses. Functions are unchanged from 2.0.2.
+
 ## 2.0.2
 
 - Published as c-stdlib: source files carry no school banner, `sync.sh` fetches from `mlrcbsousa/c-stdlib`,

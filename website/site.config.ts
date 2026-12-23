@@ -2,7 +2,7 @@
 // (templates/docs-fumadocs); keep repo-specific values here.
 export const site = {
   name: "c-stdlib",
-  repo: "mlrcbsousa/c-stdlib",
+  repo: "manuel-software/c-stdlib",
   branch: "master",
   // label shown as ~/<path> in the header, lowercase like the design system
   path: "c-stdlib",
@@ -13,7 +13,7 @@ export const site = {
   demo: true,
   portfolio: "https://manuel.software/projects/c-stdlib",
   // public URL of the site (for absolute link-preview URLs); no trailing slash
-  url: process.env.SITE_URL ?? "https://mlrcbsousa.github.io/c-stdlib",
+  url: process.env.SITE_URL ?? "https://c-stdlib.manuel.software/",
   // 1200×630 link-preview card, rendered by web/scripts/og.mjs into docs/assets/
   ogImage: "assets/og.jpg",
   ogAlt: "c-stdlib: a C utility library, run in the browser",
